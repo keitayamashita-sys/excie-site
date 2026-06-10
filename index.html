@@ -711,7 +711,7 @@ ul{list-style:none;}
           凡事徹底——その一つひとつが、お客様の安心と信頼につながると信じています。
         </p>
         <p class="pres-sign"><small>代表取締役</small><strong>南野 聖人</strong></p>
-        <a href="#" class="btn-outline rv rv-d2" style="margin-top:36px;"><span>VIEW MORE →</span></a>
+        <a href="#" id="msgMore" class="btn-outline rv rv-d2" style="margin-top:36px;"><span>VIEW MORE →</span></a>
       </div>
     </div>
   </div>
@@ -902,6 +902,54 @@ ul{list-style:none;}
   document.getElementById('toTop').addEventListener('click', ()=>{
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
+})();
+</script>
+<!-- ===== Message Modal ===== -->
+<style>
+.msg-modal{position:fixed;inset:0;z-index:2000;display:none;}
+.msg-modal.open{display:block;}
+.msg-modal-overlay{position:absolute;inset:0;background:rgba(11,18,29,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s var(--ease);cursor:pointer;}
+.msg-modal.open .msg-modal-overlay{opacity:1;}
+.msg-modal-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-46%);width:min(720px,92vw);max-height:88vh;overflow-y:auto;background:var(--white);padding:64px clamp(26px,5vw,72px);box-shadow:0 40px 120px rgba(11,18,29,.4);opacity:0;transition:opacity .5s var(--ease),transform .5s var(--ease);}
+.msg-modal.open .msg-modal-panel{opacity:1;transform:translate(-50%,-50%);}
+.msg-modal-close{position:absolute;top:20px;right:22px;width:42px;height:42px;border:1px solid var(--gray-300);background:none;font-size:22px;line-height:1;color:var(--navy-900);cursor:pointer;border-radius:50%;transition:.3s var(--ease);}
+.msg-modal-close:hover{background:var(--navy-900);color:var(--white);border-color:var(--navy-900);}
+.msg-modal-en{font-family:var(--en);font-size:clamp(30px,5vw,44px);letter-spacing:.04em;color:var(--navy-900);line-height:1;margin:6px 0 22px;}
+.msg-modal-copy{font-family:var(--serif);font-size:clamp(20px,3.4vw,28px);font-weight:600;color:var(--navy-900);letter-spacing:.06em;line-height:1.6;margin-bottom:30px;}
+.msg-modal-body p{font-size:14px;line-height:2.2;color:#525A66;letter-spacing:.03em;margin-bottom:22px;}
+.msg-modal-body h3{font-family:var(--serif);font-size:16.5px;color:var(--navy-900);letter-spacing:.08em;margin:30px 0 14px;padding-left:14px;border-left:3px solid var(--steel);}
+.msg-modal-sign{margin-top:34px;padding-top:24px;border-top:1px solid var(--gray-200);text-align:right;}
+.msg-modal-sign small{font-size:11px;letter-spacing:.2em;color:var(--gray-500);margin-right:12px;}
+.msg-modal-sign strong{font-family:var(--serif);font-size:19px;letter-spacing:.2em;color:var(--navy-900);font-weight:600;}
+body.modal-open{overflow:hidden;}
+</style>
+<div class="msg-modal" id="msgModal" aria-hidden="true">
+  <div class="msg-modal-overlay" data-close></div>
+  <div class="msg-modal-panel" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <button class="msg-modal-close" data-close aria-label="閉じる">×</button>
+    <p class="sec-label">SECTION 06 — 代表メッセージ</p>
+    <h2 class="msg-modal-en">MESSAGE</h2>
+    <p class="msg-modal-copy" id="msgModalTitle">当たり前を、当たり前に</p>
+    <div class="msg-modal-body">
+      <p>私はこれまで揚重業に携わる中で、数多くの現場を経験してまいりました。その中で強く感じてきたのは、技術や作業能力以前に、「挨拶をする」「時間を守る」「報告・連絡・相談を徹底する」といった当たり前のことが十分にできていないために、お客様や現場関係者の皆様を困らせてしまうケースが少なくない、ということです。</p>
+      <h3>凡事徹底という信念</h3>
+      <p>私たちは、特別なことをする会社ではありません。しかし、当たり前のことを当たり前に行うことこそが、お客様からの揺るぎない信頼につながると考えています。だからこそ「凡事徹底」を経営理念の一つに掲げ、礼儀・マナー・安全意識を大切にしながら、一つひとつの現場に真摯に向き合っています。</p>
+      <h3>安心して任せていただける会社へ</h3>
+      <p>揚重業は、建設現場を支える重要な仕事です。確実な作業はもちろんのこと、人として信頼される行動を徹底し、お客様に安心してお任せいただける会社であり続けたい。今後とも変わらぬご支援、ご愛顧のほど、よろしくお願い申し上げます。</p>
+    </div>
+    <p class="msg-modal-sign"><small>代表取締役</small><strong>南野 聖人</strong></p>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('msgModal');
+  var opener = document.getElementById('msgMore');
+  if(!modal || !opener) return;
+  function open(e){ if(e) e.preventDefault(); modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); }
+  function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open'); }
+  opener.addEventListener('click', open);
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function(el){ el.addEventListener('click', close); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' || e.keyCode === 27) close(); });
 })();
 </script>
 </body>
