@@ -486,6 +486,30 @@ ul{list-style:none;}
 }
 .btn-navy:hover::before{transform:scaleX(1);transform-origin:left;}
 .btn-navy span{position:relative;z-index:1;}
+/* contact form */
+.contact-form{max-width:680px;margin:54px auto 0;text-align:left;}
+.cf-row{margin-bottom:22px;}
+.cf-row.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.contact-form label{display:block;font-size:12px;letter-spacing:.1em;color:var(--navy-900);font-weight:600;margin-bottom:9px;}
+.contact-form label .req{color:#c0392b;font-size:10.5px;margin-left:8px;letter-spacing:.08em;}
+.contact-form input,.contact-form select,.contact-form textarea{
+  width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);
+  padding:14px 16px;border:1px solid var(--gray-300);background:var(--white);
+  border-radius:0;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{
+  outline:none;border-color:var(--navy-900);box-shadow:0 0 0 3px rgba(95,118,147,.15);
+}
+.contact-form textarea{resize:vertical;min-height:140px;line-height:1.8;}
+.cf-agree{display:flex;gap:10px;align-items:flex-start;justify-content:center;font-size:12.5px;color:#525A66;margin:8px 0 30px;}
+.cf-agree input{width:auto;margin-top:3px;}
+.cf-agree a{color:var(--navy-900);text-decoration:underline;}
+.cf-submit{display:flex;justify-content:center;}
+.contact-form .btn-navy{margin-top:0;border:0;cursor:pointer;font-family:var(--sans);}
+.contact-done{display:none;max-width:680px;margin:54px auto 0;padding:48px 32px;border:1px solid var(--gray-200);background:var(--gray-100);text-align:center;}
+.contact-done h3{font-family:var(--serif);font-size:21px;color:var(--navy-900);letter-spacing:.06em;margin-bottom:14px;font-weight:600;}
+.contact-done p{margin:0 auto;max-width:460px;font-size:13.5px;line-height:2.2;color:#525A66;}
+@media(max-width:560px){.cf-row.two{grid-template-columns:1fr;gap:22px;}}
 
 /* ============ 10 Footer ============ */
 .footer{background:var(--navy-950);color:var(--white);padding:90px 0 40px;}
@@ -742,7 +766,55 @@ ul{list-style:none;}
     <h2 class="rv rv-d1">CONTACT</h2>
     <p class="contact-ja rv rv-d2">お気軽にご相談ください。</p>
     <p class="rv rv-d2">揚重工事・内装工事のご依頼、お見積りのご相談など、<br>まずはお気軽にお問い合わせください。</p>
-    <a href="#" class="btn-navy rv rv-d3"><span>お問い合わせはこちら →</span></a>
+
+    <form class="contact-form rv rv-d3" id="contactForm" novalidate>
+      <div class="cf-row two">
+        <div>
+          <label>お名前<span class="req">必須</span></label>
+          <input type="text" name="name" placeholder="山田 太郎" required>
+        </div>
+        <div>
+          <label>会社名</label>
+          <input type="text" name="company" placeholder="株式会社〇〇">
+        </div>
+      </div>
+      <div class="cf-row two">
+        <div>
+          <label>メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" placeholder="example@mail.com" required>
+        </div>
+        <div>
+          <label>電話番号</label>
+          <input type="tel" name="tel" placeholder="090-1234-5678">
+        </div>
+      </div>
+      <div class="cf-row">
+        <label>お問い合わせ種別<span class="req">必須</span></label>
+        <select name="subject" required>
+          <option value="">選択してください</option>
+          <option>揚重工事について</option>
+          <option>内装工事について</option>
+          <option>お見積りのご依頼</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="cf-row">
+        <label>お問い合わせ内容<span class="req">必須</span></label>
+        <textarea name="message" placeholder="お問い合わせ内容をご記入ください。" required></textarea>
+      </div>
+      <div class="cf-agree">
+        <input type="checkbox" id="cf-agree" required>
+        <label for="cf-agree" style="margin:0;font-weight:400;"><a href="privacy.html">プライバシーポリシー</a>に同意のうえ送信します。</label>
+      </div>
+      <div class="cf-submit">
+        <button type="submit" class="btn-navy"><span>この内容で送信する →</span></button>
+      </div>
+    </form>
+
+    <div class="contact-done" id="contactDone">
+      <h3>送信が完了しました</h3>
+      <p>お問い合わせいただきありがとうございます。担当者より2〜3営業日以内にご連絡いたします。</p>
+    </div>
   </div>
 </section>
 
@@ -884,6 +956,20 @@ ul{list-style:none;}
   /* ---- Back to top ---- */
   document.getElementById('toTop').addEventListener('click', ()=>{
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('contactForm');
+  var done = document.getElementById('contactDone');
+  if(!form || !done) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    form.style.display = 'none';
+    done.style.display = 'block';
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
 </script>
