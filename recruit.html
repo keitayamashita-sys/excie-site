@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用情報｜株式会社Xy（エクシー）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff;
+    --paper-2:#f5f7f9;
+    --paper-3:#eef2f5;
+    --ink:#1a2632;
+    --ink-soft:#4e5a66;
+    --ink-faint:#8b95a0;
+    --line:#e3e8ec;
+    --accent:#21507d;
+    --accent-dark:#163a5c;
+    --accent-soft:#eaf1f7;
+    --serif:'Shippori Mincho',serif;
+    --sans:'Noto Sans JP',sans-serif;
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--paper);
+    line-height:1.85;-webkit-font-smoothing:antialiased;font-size:15px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .serif{font-family:var(--serif);font-weight:500;}
+  a{color:inherit;text-decoration:none;}
+
+  /* eyebrow */
+  .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;
+    font-size:11px;letter-spacing:.34em;color:var(--ink-faint);margin-bottom:24px;text-transform:uppercase;}
+  .eyebrow .bar{width:34px;height:1px;background:var(--accent);}
+  .eyebrow .ja{letter-spacing:.18em;text-transform:none;color:var(--ink-soft);}
+  .eyebrow.left{justify-content:flex-start;}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.14em;}
+  .logo small{font-size:10px;letter-spacing:.2em;color:var(--ink-faint);display:block;line-height:1;margin-top:2px;font-family:var(--sans);}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:12px;letter-spacing:.12em;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-cta{background:var(--accent);color:#fff;padding:11px 22px;font-size:12px;letter-spacing:.1em;border-radius:2px;font-weight:500;transition:background .2s;}
+  .nav-cta:hover{background:var(--accent-dark);}
+  .burger{display:none;background:none;border:0;cursor:pointer;}
+
+  /* hero */
+  .hero{position:relative;text-align:center;padding:112px 0 104px;overflow:hidden;}
+  .hero-ghost{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);
+    font-family:var(--serif);font-weight:700;font-size:230px;line-height:1;
+    color:var(--paper-2);letter-spacing:.04em;z-index:0;white-space:nowrap;user-select:none;}
+  .hero .inner{position:relative;z-index:1;}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.4vw,58px);
+    line-height:1.5;letter-spacing:.05em;margin-bottom:30px;}
+  .hero p{color:var(--ink-soft);font-size:15px;line-height:2.2;max-width:520px;margin:0 auto;}
+  .hero .ctas{display:flex;gap:16px;justify-content:center;margin-top:42px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:11px;padding:16px 38px;font-size:13px;
+    letter-spacing:.12em;border-radius:2px;font-weight:500;transition:all .2s;cursor:pointer;}
+  .btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent);}
+  .btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+  .btn svg{width:15px;height:15px;}
+
+  /* sections */
+  section{padding:96px 0;}
+  .band{background:var(--paper-2);}
+  .sec-head{text-align:center;margin-bottom:56px;}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3.4vw,33px);letter-spacing:.06em;line-height:1.5;}
+  .sec-head .lead{color:var(--ink-soft);font-size:14px;margin-top:16px;}
+
+  /* message */
+  .message{text-align:center;}
+  .message .big{font-family:var(--serif);font-weight:500;font-size:clamp(22px,3.2vw,30px);
+    line-height:1.95;letter-spacing:.05em;margin-bottom:26px;}
+  .message p{color:var(--ink-soft);font-size:15px;line-height:2.2;max-width:560px;margin:0 auto;}
+
+  /* job cards */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .job{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:34px 28px;transition:border-color .2s, transform .2s;}
+  .band .job{background:#fff;}
+  .job:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .job .ic{width:42px;height:42px;color:var(--accent);margin-bottom:20px;}
+  .job h3{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:.04em;margin-bottom:14px;}
+  .job p{color:var(--ink-soft);font-size:13.5px;line-height:1.95;}
+  .job .tag{margin-top:20px;display:inline-block;font-size:11px;letter-spacing:.08em;
+    color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:2px;}
+
+  /* work style */
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .ws{background:#fff;border:1px solid var(--line);border-radius:6px;padding:38px 34px;position:relative;}
+  .ws .kicker{font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:6px;}
+  .ws h3{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:.05em;margin-bottom:8px;}
+  .ws .sub{color:var(--ink-faint);font-size:12.5px;margin-bottom:24px;}
+  .ws ul{list-style:none;display:flex;flex-direction:column;gap:13px;}
+  .ws li{display:flex;gap:12px;font-size:13.5px;color:var(--ink-soft);line-height:1.7;}
+  .ws li .dot{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--accent);}
+  .ws .who{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);}
+  .ws .who b{color:var(--ink);font-weight:500;}
+
+  /* benefits */
+  .benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 40px;max-width:680px;margin:0 auto;}
+  .benefit{display:flex;gap:13px;align-items:flex-start;}
+  .benefit .chk{width:20px;height:20px;flex-shrink:0;color:var(--accent);margin-top:2px;}
+  .benefit span{font-size:14.5px;color:var(--ink);}
+
+  /* voices */
+  .voice{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px 30px;}
+  .voice .top{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .voice .av{width:50px;height:50px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:15px;}
+  .voice .meta .r{font-size:13.5px;font-weight:500;}
+  .voice .meta .s{font-size:11.5px;color:var(--ink-faint);margin-top:2px;}
+  .voice p{font-size:13.5px;line-height:2;color:var(--ink-soft);}
+
+  /* flow */
+  .flow{display:flex;align-items:flex-start;justify-content:center;gap:0;max-width:760px;margin:0 auto;}
+  .step{flex:1;text-align:center;position:relative;}
+  .step .n{width:54px;height:54px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:20px;margin:0 auto 14px;background:#fff;position:relative;z-index:1;}
+  .step .t{font-size:13px;color:var(--ink);font-weight:500;}
+  .step .d{font-size:11px;color:var(--ink-faint);margin-top:4px;}
+  .step:not(:last-child)::after{content:"";position:absolute;top:27px;left:50%;width:100%;height:1px;background:var(--line);z-index:0;}
+
+  /* faq */
+  .faq{max-width:720px;margin:0 auto;}
+  details{border-bottom:1px solid var(--line);}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    gap:16px;padding:22px 4px;font-size:15px;font-weight:500;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary .q{display:flex;gap:14px;align-items:baseline;}
+  details summary .q b{font-family:var(--serif);color:var(--accent);font-weight:600;font-size:16px;}
+  details summary .pm{width:18px;height:18px;color:var(--ink-faint);flex-shrink:0;transition:transform .25s;}
+  details[open] summary .pm{transform:rotate(45deg);}
+  details .a{padding:0 4px 24px 34px;color:var(--ink-soft);font-size:13.5px;line-height:2;}
+
+  /* form */
+  .form-sec{background:var(--accent);color:#fff;}
+  .form-sec .sec-head h2{color:#fff;}
+  .form-sec .eyebrow{color:rgba(255,255,255,.7);}
+  .form-sec .eyebrow .bar{background:rgba(255,255,255,.8);}
+  .form-sec .eyebrow .ja{color:rgba(255,255,255,.85);}
+  .form-card{background:#fff;color:var(--ink);max-width:680px;margin:0 auto;border-radius:8px;padding:46px 44px;}
+  .form-row{margin-bottom:22px;}
+  .form-row.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{display:block;font-size:12.5px;font-weight:500;margin-bottom:8px;letter-spacing:.03em;}
+  label .req{color:#c0392b;font-size:11px;margin-left:6px;}
+  input,select,textarea{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);
+    padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--paper);transition:border-color .15s, box-shadow .15s;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  textarea{resize:vertical;min-height:110px;line-height:1.7;}
+  .radio-group{display:flex;gap:12px;flex-wrap:wrap;}
+  .radio-pill{flex:1;min-width:130px;}
+  .radio-pill input{position:absolute;opacity:0;}
+  .radio-pill label{display:block;text-align:center;padding:13px;border:1px solid var(--line);border-radius:4px;
+    cursor:pointer;margin:0;font-size:13.5px;font-weight:400;transition:all .15s;}
+  .radio-pill input:checked + label{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500;}
+  .radio-pill input:focus + label{box-shadow:0 0 0 3px var(--accent-soft);}
+  .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-soft);margin:6px 0 26px;}
+  .agree input{width:auto;margin-top:4px;}
+  .agree a{color:var(--accent);text-decoration:underline;}
+  .submit{width:100%;background:var(--accent);color:#fff;border:0;padding:17px;font-size:14px;
+    letter-spacing:.1em;font-weight:500;border-radius:4px;cursor:pointer;transition:background .2s;font-family:var(--sans);}
+  .submit:hover{background:var(--accent-dark);}
+  .form-done{display:none;text-align:center;padding:30px 0;}
+  .form-done .ok{width:56px;height:56px;color:var(--accent);margin:0 auto 18px;}
+  .form-done h3{font-family:var(--serif);font-size:22px;margin-bottom:12px;font-weight:500;}
+  .form-done p{color:var(--ink-soft);font-size:14px;}
+
+  /* footer */
+  footer{background:var(--ink);color:#cfd6dd;padding:48px 0 36px;}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .foot .logo{color:#fff;}
+  .foot .logo small{color:#7a8593;}
+  .foot-links{display:flex;gap:24px;font-size:12px;letter-spacing:.08em;color:#9aa5b1;}
+  .foot-links a:hover{color:#fff;}
+  .copy{margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:#6b7682;text-align:center;letter-spacing:.05em;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* responsive */
+  @media(max-width:880px){
+    .grid-3{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-ghost{font-size:130px;}
+  }
+  @media(max-width:680px){
+    .grid-2{grid-template-columns:1fr;}
+    .benefits{grid-template-columns:1fr;}
+    .form-card{padding:32px 22px;}
+    .form-row.two{grid-template-columns:1fr;}
+    .flow{flex-wrap:wrap;gap:24px 0;}
+    .step{flex:0 0 50%;}
+    .step::after{display:none;}
+    section{padding:72px 0;}
+    .hero{padding:84px 0 76px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">Xy<small>株式会社エクシー</small></a>
+    <nav class="nav-links">
+      <a href="#message">私たちの想い</a>
+      <a href="#jobs">募集職種</a>
+      <a href="#workstyle">働き方</a>
+      <a href="#benefits">福利厚生</a>
+      <a href="#flow">選考の流れ</a>
+    </nav>
+    <a href="#entry" class="nav-cta">エントリー</a>
+    <button class="burger" aria-label="メニュー">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ghost" aria-hidden="true">RECRUIT</div>
+  <div class="wrap inner">
+    <div class="eyebrow"><span class="bar"></span>RECRUIT<span class="ja">採用情報</span></div>
+    <h1>確かな技術で、<br>街の未来をつくる。</h1>
+    <p>経験は問いません。手に職をつけたい方、現場で成長したい方。<br>建設の未来を、一緒に支えませんか。</p>
+    <div class="ctas">
+      <a href="#entry" class="btn btn-primary">エントリーする
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </a>
+      <a href="#jobs" class="btn btn-ghost">募集職種を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message" class="band">
+  <div class="wrap message reveal">
+    <div class="eyebrow"><span class="bar"></span>MESSAGE<span class="ja">私たちの想い</span></div>
+    <p class="big">人を育て、人を大切に。<br>それが、私たちのものづくりです。</p>
+    <p>未経験から一人前へ。先輩が隣で教える文化と、資格取得を会社が後押しする制度があります。安全を最優先に、長く安心して働ける環境づくりに本気で取り組んでいます。あなたの「やってみたい」を、私たちは全力で支えます。</p>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>POSITIONS<span class="ja">募集職種</span></div>
+      <h2>あなたの力を、活かせる場所。</h2>
+    </div>
+    <div class="grid-3">
+      <div class="job reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+        <h3>施工管理</h3>
+        <p>現場を統括し、品質・安全・工程・原価を管理する仕事。建物が完成する達成感を、最前線で味わえます。</p>
+        <span class="tag">正社員 ・ 未経験可</span>
+      </div>
+      <div class="job reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7L4 14v6h6l7-7"/></svg>
+        <h3>技術職（職人）</h3>
+        <p>手に職をつけたい方へ。先輩の指導のもと、確かな技術を一歩ずつ身につけられる環境を用意しています。</p>
+        <span class="tag">正社員 ・ 未経験可</span>
+      </div>
+      <div class="job reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h7l2 2h9v11H3z"/></svg>
+        <h3>一般事務</h3>
+        <p>書類作成や来客対応など、現場とお客様を支えるバックオフィス。土日祝休みで働きやすい職場です。</p>
+        <span class="tag">正社員 ・ 経験者歓迎</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK STYLE -->
+<section id="workstyle" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>WORK STYLE<span class="ja">働き方</span></div>
+      <h2>あなたに合った、働き方を。</h2>
+      <p class="lead">雇用形態は、ライフスタイルや目指す方向に合わせて選べます。</p>
+    </div>
+    <div class="grid-2">
+      <div class="ws reveal">
+        <div class="kicker">TYPE 01</div>
+        <h3>社員</h3>
+        <p class="sub">正社員 ／ 安定して長く働きたい方へ</p>
+        <ul>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>月給制・賞与年2回で収入が安定</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>各種社会保険・退職金制度を完備</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>資格取得支援でキャリアアップ</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>研修制度で未経験から育成</li>
+        </ul>
+        <div class="who"><b>こんな方に</b>　腰を据えて技術を磨きたい方、福利厚生を重視する方、未経験から手に職をつけたい方。</div>
+      </div>
+      <div class="ws reveal">
+        <div class="kicker">TYPE 02</div>
+        <h3>業務委託</h3>
+        <p class="sub">協力会社・一人親方・フリーランス</p>
+        <ul>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>実績・スキルに応じた報酬を設定</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>安定した案件を継続的に発注</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>働く時間・現場を柔軟に調整</li>
+          <li><svg class="dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>長期的なパートナーとして協業</li>
+        </ul>
+        <div class="who"><b>こんな方に</b>　独立して活躍したい職人の方、自分のペースで働きたい方、安定した発注先を探している方。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>BENEFITS<span class="ja">働く環境・福利厚生</span></div>
+      <h2>安心して、働き続けられる。</h2>
+    </div>
+    <div class="benefits reveal">
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>各種社会保険完備</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>週休2日制（土日祝）</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>資格取得支援制度</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>退職金制度・賞与年2回</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>交通費全額支給</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>資格手当・各種手当</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>健康診断・人間ドック</span></div>
+      <div class="benefit"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>産休・育休取得実績あり</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>INTERVIEW<span class="ja">先輩社員の声</span></div>
+      <h2>現場の、リアルな声。</h2>
+    </div>
+    <div class="grid-2">
+      <div class="voice reveal">
+        <div class="top">
+          <div class="av">T.S</div>
+          <div class="meta"><div class="r">施工管理 / 2019年入社</div><div class="s">未経験から入社</div></div>
+        </div>
+        <p>「最初は不安でしたが、先輩が一つひとつ教えてくれました。自分が関わった建物が街に残るのは、何にも代えがたい誇りです。」</p>
+      </div>
+      <div class="voice reveal">
+        <div class="top">
+          <div class="av">M.K</div>
+          <div class="meta"><div class="r">技術職 / 2021年入社</div><div class="s">資格取得支援を利用</div></div>
+        </div>
+        <p>「働きながら資格を取れる制度があり、費用も会社が負担してくれます。手に職がつき、将来が見えるのが心強いです。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>FLOW<span class="ja">選考の流れ</span></div>
+      <h2>応募から入社まで。</h2>
+    </div>
+    <div class="flow reveal">
+      <div class="step"><div class="n">1</div><div class="t">エントリー</div><div class="d">フォームから応募</div></div>
+      <div class="step"><div class="n">2</div><div class="t">書類選考</div><div class="d">担当よりご連絡</div></div>
+      <div class="step"><div class="n">3</div><div class="t">面接・見学</div><div class="d">現場を見学できます</div></div>
+      <div class="step"><div class="n">4</div><div class="t">内定・入社</div><div class="d">入社日を相談</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>FAQ<span class="ja">よくある質問</span></div>
+      <h2>応募前の、疑問に答えます。</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span class="q"><b>Q</b>未経験でも応募できますか？</span>
+          <svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+        <div class="a">はい、未経験の方も歓迎しています。入社後の研修と先輩によるOJTで、基礎から丁寧にお教えします。実際に未経験から活躍している社員が多数在籍しています。</div>
+      </details>
+      <details>
+        <summary><span class="q"><b>Q</b>入社時に資格は必要ですか？</span>
+          <svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+        <div class="a">入社時点で資格は不要です。働きながら必要な資格を取得でき、取得費用は会社が支援します。資格手当の制度もあります。</div>
+      </details>
+      <details>
+        <summary><span class="q"><b>Q</b>職場見学はできますか？</span>
+          <svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+        <div class="a">もちろん可能です。選考の途中で現場や事務所を見学いただけます。実際の雰囲気を確かめてから判断していただけます。</div>
+      </details>
+      <details>
+        <summary><span class="q"><b>Q</b>業務委託でも相談できますか？</span>
+          <svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+        <div class="a">はい。協力会社・一人親方の方とのお取引も歓迎しています。フォームの「希望の働き方」で業務委託をお選びのうえ、お気軽にご相談ください。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ENTRY FORM -->
+<section id="entry" class="form-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow"><span class="bar"></span>ENTRY<span class="ja">エントリー</span></div>
+      <h2>あなたの挑戦を、待っています。</h2>
+    </div>
+    <div class="form-card reveal">
+      <form id="entryForm" novalidate>
+        <div class="form-row two">
+          <div><label>お名前<span class="req">必須</span></label><input type="text" name="name" placeholder="山田 太郎" required></div>
+          <div><label>フリガナ<span class="req">必須</span></label><input type="text" name="kana" placeholder="ヤマダ タロウ" required></div>
+        </div>
+        <div class="form-row two">
+          <div><label>メールアドレス<span class="req">必須</span></label><input type="email" name="email" placeholder="example@mail.com" required></div>
+          <div><label>電話番号<span class="req">必須</span></label><input type="tel" name="tel" placeholder="090-1234-5678" required></div>
+        </div>
+        <div class="form-row two">
+          <div><label>希望職種<span class="req">必須</span></label>
+            <select name="job" required>
+              <option value="">選択してください</option>
+              <option>施工管理</option>
+              <option>技術職（職人）</option>
+              <option>一般事務</option>
+              <option>その他・まだ決まっていない</option>
+            </select>
+          </div>
+          <div><label>経験の有無</label>
+            <select name="exp">
+              <option>未経験</option>
+              <option>経験あり（1〜3年）</option>
+              <option>経験あり（3年以上）</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>希望の働き方<span class="req">必須</span></label>
+          <div class="radio-group">
+            <div class="radio-pill"><input type="radio" id="ws-emp" name="workstyle" value="社員" required><label for="ws-emp">社員</label></div>
+            <div class="radio-pill"><input type="radio" id="ws-out" name="workstyle" value="業務委託"><label for="ws-out">業務委託</label></div>
+            <div class="radio-pill"><input type="radio" id="ws-any" name="workstyle" value="相談したい"><label for="ws-any">相談したい</label></div>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>ご質問・自己PRなど（任意）</label>
+          <textarea name="message" placeholder="ご質問やお伝えしたいことがあればご記入ください。"></textarea>
+        </div>
+        <div class="agree">
+          <input type="checkbox" id="agree" required>
+          <label for="agree" style="margin:0;font-weight:400;"><a href="privacy.html">プライバシーポリシー</a>に同意のうえ送信します。</label>
+        </div>
+        <button type="submit" class="submit">この内容で応募する</button>
+      </form>
+      <div class="form-done" id="formDone">
+        <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+        <h3>送信が完了しました</h3>
+        <p>ご応募ありがとうございます。担当者より2〜3営業日以内にご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="index.html" class="logo">Xy<small>株式会社エクシー</small></a>
+      <div class="foot-links">
+        <a href="index.html">TOPに戻る</a>
+        <a href="#message">私たちの想い</a>
+        <a href="#jobs">募集職種</a>
+        <a href="#workstyle">働き方</a>
+        <a href="#entry">エントリー</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 株式会社Xy（エクシー）  All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const form = document.getElementById('entryForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    form.style.display='none';
+    document.getElementById('formDone').style.display='block';
+    document.getElementById('entry').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
