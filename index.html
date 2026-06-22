@@ -1207,23 +1207,23 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       });
     });
 
-    /* giant parallax background words (desktop only — avoids mobile scroll jank) */
-    if (fine) {
+    /* giant background words — 全端末で表示。視差(スクロール追従)はPC(fine)のみ */
     [['service','SERVICE'],['strength','STRENGTH'],['message','MESSAGE'],['company','COMPANY']].forEach(function(pair){
       const sec = document.getElementById(pair[0]); if (!sec) return;
       const w = document.createElement('div'); w.className = 'sec-bgword';
       w.textContent = pair[1]; w.setAttribute('aria-hidden','true');
       sec.insertBefore(w, sec.firstChild);
     });
-    const bgwords = Array.prototype.slice.call(document.querySelectorAll('.sec-bgword'));
-    (function bw(){
-      bgwords.forEach(function(w){
-        const sec = w.parentElement; const r = sec.getBoundingClientRect();
-        const prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-        w.style.setProperty('--py', ((prog - 0.5) * 180).toFixed(1) + 'px');
-      });
-      requestAnimationFrame(bw);
-    })();
+    if (fine) {
+      const bgwords = Array.prototype.slice.call(document.querySelectorAll('.sec-bgword'));
+      (function bw(){
+        bgwords.forEach(function(w){
+          const sec = w.parentElement; const r = sec.getBoundingClientRect();
+          const prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+          w.style.setProperty('--py', ((prog - 0.5) * 180).toFixed(1) + 'px');
+        });
+        requestAnimationFrame(bw);
+      })();
     }
 
     /* second reversed marquee band */
@@ -1264,13 +1264,12 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       window.addEventListener('mouseup', function(){ ring.classList.remove('is-down'); });
     }
 
-    /* hero spotlight + parallax + particles (desktop only — heavy blur/blend hurts mobile scroll) */
+    /* hero blobs + particles — 全端末で表示(CSSアニメ)。spotlight/視差はPC(fine)のみ */
     const hero = document.getElementById('hero');
-    if (hero && fine){
+    if (hero){
       const b1 = document.createElement('div'); b1.className = 'hero-blob b1';
       const b2 = document.createElement('div'); b2.className = 'hero-blob b2';
       hero.appendChild(b1); hero.appendChild(b2);
-      const spot = document.createElement('div'); spot.className = 'hero-spotlight'; hero.appendChild(spot);
       const parts = document.createElement('div'); parts.className = 'hero-particles';
       for (let i=0;i<28;i++){
         const p = document.createElement('i');
@@ -1285,6 +1284,7 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       }
       hero.appendChild(parts);
       if (fine){
+        const spot = document.createElement('div'); spot.className = 'hero-spotlight'; hero.appendChild(spot);
         const layers = hero.querySelectorAll('.hero-portrait,.hero-inner');
         hero.addEventListener('mousemove', function(e){
           const r = hero.getBoundingClientRect();
