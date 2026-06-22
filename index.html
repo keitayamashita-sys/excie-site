@@ -611,8 +611,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor [role=b
 body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:auto;}
 @media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none;}}
 
-/* velocity skew */
-main{will-change:transform;transform-origin:center top;}
+/* velocity skew removed — caused jitter near FV during scroll */
 
 /* hero spotlight + particles */
 .hero-spotlight{
@@ -1338,16 +1337,12 @@ main{will-change:transform;transform-origin:center top;}
       lenis.on('scroll', function(e){ vel = e.velocity || 0; });
       (function raf(){
         vel *= 0.92;
-        const tSkew = Math.max(-6, Math.min(6, vel*0.10));
-        curSkew += (tSkew-curSkew)*0.12;
-        if (main) main.style.transform = Math.abs(curSkew) < 0.01 ? '' : 'skewY('+curSkew.toFixed(3)+'deg)';
         const sp = Math.min(5, Math.abs(vel)*0.10);
         curDur += ((26/(1+sp))-curDur)*0.08;
         if (track) track.style.animationDuration = curDur.toFixed(2)+'s';
         if (heroInner){
           const sc = Math.min(1, window.scrollY/(window.innerHeight*0.85));
           heroInner.style.opacity = (1 - sc).toFixed(3);
-          heroInner.style.filter = sc > 0.01 ? 'blur('+(sc*9).toFixed(2)+'px)' : '';
           if (heroFoot) heroFoot.style.opacity = (1 - Math.min(1, window.scrollY/(window.innerHeight*0.4))).toFixed(3);
         }
         requestAnimationFrame(raf);
