@@ -1010,6 +1010,7 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
 <script>
 (function(){
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(pointer:coarse)').matches || ('ontouchstart' in window);
 
   /* ---- Split hero headline into characters (fly-in from all directions) ---- */
   function buildHeroChars(){
@@ -1066,7 +1067,7 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
 
   /* ---- Smooth scroll (Lenis) ---- */
   let lenis = null;
-  if (!reduced && window.Lenis) {
+  if (!reduced && !coarse && window.Lenis) {
     lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
     function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
@@ -1117,8 +1118,8 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
   }, { threshold: 0.5 });
   document.querySelectorAll('.countup').forEach(el=> cio.observe(el));
 
-  /* ---- Parallax ---- */
-  if (!reduced) {
+  /* ---- Parallax (desktop only — avoids mobile scroll jank) ---- */
+  if (!reduced && !coarse) {
     const items = document.querySelectorAll('[data-parallax]');
     const para = () => {
       const y = window.scrollY;
@@ -1206,7 +1207,8 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       });
     });
 
-    /* giant parallax background words */
+    /* giant parallax background words (desktop only — avoids mobile scroll jank) */
+    if (fine) {
     [['service','SERVICE'],['strength','STRENGTH'],['message','MESSAGE'],['company','COMPANY']].forEach(function(pair){
       const sec = document.getElementById(pair[0]); if (!sec) return;
       const w = document.createElement('div'); w.className = 'sec-bgword';
@@ -1222,6 +1224,7 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       });
       requestAnimationFrame(bw);
     })();
+    }
 
     /* second reversed marquee band */
     const mq0 = document.querySelector('.marquee');
@@ -1261,9 +1264,9 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       window.addEventListener('mouseup', function(){ ring.classList.remove('is-down'); });
     }
 
-    /* hero spotlight + parallax + particles */
+    /* hero spotlight + parallax + particles (desktop only — heavy blur/blend hurts mobile scroll) */
     const hero = document.getElementById('hero');
-    if (hero){
+    if (hero && fine){
       const b1 = document.createElement('div'); b1.className = 'hero-blob b1';
       const b2 = document.createElement('div'); b2.className = 'hero-blob b2';
       hero.appendChild(b1); hero.appendChild(b2);
