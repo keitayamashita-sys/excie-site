@@ -1118,18 +1118,33 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
   }, { threshold: 0.5 });
   document.querySelectorAll('.countup').forEach(el=> cio.observe(el));
 
-  /* ---- Parallax (desktop only — avoids mobile scroll jank) ---- */
+  /* ---- Parallax (PCのみ。モバイルはスクロール連動の毎フレーム処理がガタつくため無効) ---- */
   if (!reduced && !coarse) {
-    const items = document.querySelectorAll('[data-parallax]');
-    const para = () => {
-      const y = window.scrollY;
-      items.forEach(el=>{
-        const r = el.closest('section') ? el.closest('section').getBoundingClientRect() : { top: -y };
-        el.style.transform = 'translateY(' + ((window.innerHeight - r.top) * +el.dataset.parallax * -1) + 'px)';
+    const items = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    let metrics = [];
+    function paraMeasure(){
+      const sy = window.scrollY;
+      metrics = items.map(function(el){
+        const sec = el.closest('section');
+        const top = (sec ? sec.getBoundingClientRect().top : el.getBoundingClientRect().top) + sy;
+        el.style.willChange = 'transform';
+        return { el: el, top: top, f: +el.dataset.parallax };
       });
-      requestAnimationFrame(para);
-    };
-    requestAnimationFrame(para);
+    }
+    let paraTick = false;
+    function paraUpdate(){
+      paraTick = false;
+      const vh = window.innerHeight, sy = window.scrollY;
+      for (let i = 0; i < metrics.length; i++){
+        const m = metrics[i];
+        m.el.style.transform = 'translate3d(0,' + ((vh - (m.top - sy)) * m.f * -1).toFixed(1) + 'px,0)';
+      }
+    }
+    function onPara(){ if (!paraTick){ paraTick = true; requestAnimationFrame(paraUpdate); } }
+    paraMeasure(); paraUpdate();
+    window.addEventListener('scroll', onPara, { passive: true });
+    window.addEventListener('resize', function(){ paraMeasure(); paraUpdate(); }, { passive: true });
+    window.addEventListener('load', function(){ paraMeasure(); paraUpdate(); }, { passive: true });
   }
 
   /* ---- Section snap + progress bar + side nav (gimmick) ---- */
@@ -1187,7 +1202,14 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
 
     function onScroll(){ update(); clearTimeout(timer); timer = setTimeout(trySnap, 150); }
     if (lenis) lenis.on('scroll', onScroll);
-    else window.addEventListener('scroll', update, { passive: true });
+    else {
+      /* SP: スクロールイベントをrAFで間引き、offsetTop読み取りを1フレーム1回に制限 */
+      let uTick = false;
+      window.addEventListener('scroll', function(){
+        if (uTick) return; uTick = true;
+        requestAnimationFrame(function(){ uTick = false; update(); });
+      }, { passive: true });
+    }
     window.addEventListener('resize', update, { passive: true });
     update();
   })();
@@ -1207,23 +1229,39 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       });
     });
 
-    /* giant background words — 全端末で表示。視差(スクロール追従)はPC(fine)のみ */
+    /* giant background words — 全端末で「静止表示」。視差(スクロール追従)はPCのみ */
     [['service','SERVICE'],['strength','STRENGTH'],['message','MESSAGE'],['company','COMPANY']].forEach(function(pair){
       const sec = document.getElementById(pair[0]); if (!sec) return;
       const w = document.createElement('div'); w.className = 'sec-bgword';
       w.textContent = pair[1]; w.setAttribute('aria-hidden','true');
       sec.insertBefore(w, sec.firstChild);
     });
-    if (fine) {
+    if (!reduced && !coarse) {
       const bgwords = Array.prototype.slice.call(document.querySelectorAll('.sec-bgword'));
-      (function bw(){
-        bgwords.forEach(function(w){
-          const sec = w.parentElement; const r = sec.getBoundingClientRect();
-          const prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-          w.style.setProperty('--py', ((prog - 0.5) * 180).toFixed(1) + 'px');
+      let bgm = [];
+      function bgMeasure(){
+        const sy = window.scrollY;
+        bgm = bgwords.map(function(w){
+          const r = w.parentElement.getBoundingClientRect();
+          w.style.willChange = 'transform';
+          return { w: w, top: r.top + sy, h: r.height };
         });
-        requestAnimationFrame(bw);
-      })();
+      }
+      let bgTick = false;
+      function bgUpdate(){
+        bgTick = false;
+        const vh = window.innerHeight, sy = window.scrollY;
+        for (let i = 0; i < bgm.length; i++){
+          const m = bgm[i], top = m.top - sy;
+          const prog = (vh - top) / (vh + m.h);
+          m.w.style.setProperty('--py', ((prog - 0.5) * 180).toFixed(1) + 'px');
+        }
+      }
+      function onBg(){ if (!bgTick){ bgTick = true; requestAnimationFrame(bgUpdate); } }
+      bgMeasure(); bgUpdate();
+      window.addEventListener('scroll', onBg, { passive: true });
+      window.addEventListener('resize', function(){ bgMeasure(); bgUpdate(); }, { passive: true });
+      window.addEventListener('load', function(){ bgMeasure(); bgUpdate(); }, { passive: true });
     }
 
     /* second reversed marquee band */
@@ -1271,7 +1309,8 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       const b2 = document.createElement('div'); b2.className = 'hero-blob b2';
       hero.appendChild(b1); hero.appendChild(b2);
       const parts = document.createElement('div'); parts.className = 'hero-particles';
-      for (let i=0;i<28;i++){
+      const PCOUNT = coarse ? 12 : 28; /* SPは合成負荷を抑えるため粒子を削減 */
+      for (let i=0;i<PCOUNT;i++){
         const p = document.createElement('i');
         p.style.left = (Math.random()*100).toFixed(1)+'%';
         p.style.bottom = (-8 + Math.random()*30).toFixed(1)+'%';
@@ -1330,26 +1369,58 @@ body.has-cursor input,body.has-cursor textarea,body.has-cursor select{cursor:aut
       });
     }
 
-    /* scroll-velocity skew + marquee reaction + hero cinematic fade */
-    const main = document.querySelector('main');
+    /* SP: 端末の傾き(ジャイロ)でヒーローを視差移動 — PCのマウス追従ティルトの代替 */
+    if (coarse && !reduced && hero && window.DeviceOrientationEvent){
+      const gl = hero.querySelectorAll('.hero-portrait,.hero-inner');
+      let baseG = null, baseB = null, tgx = 0, tgy = 0, cgx = 0, cgy = 0, running = false;
+      function onTilt(e){
+        if (e.gamma == null || e.beta == null) return;
+        if (baseG == null){ baseG = e.gamma; baseB = e.beta; }
+        tgx = Math.max(-1, Math.min(1, (e.gamma - baseG) / 28));
+        tgy = Math.max(-1, Math.min(1, (e.beta  - baseB) / 28));
+      }
+      function loop(){
+        cgx += (tgx - cgx) * 0.08; cgy += (tgy - cgy) * 0.08;
+        gl.forEach(function(l, i){ const f = (i + 1) * 12; l.style.transform = 'translate(' + (cgx * f).toFixed(1) + 'px,' + (cgy * f).toFixed(1) + 'px)'; });
+        requestAnimationFrame(loop);
+      }
+      function start(){ if (running) return; running = true; window.addEventListener('deviceorientation', onTilt, { passive: true }); requestAnimationFrame(loop); }
+      if (typeof DeviceOrientationEvent.requestPermission === 'function'){
+        /* iOS13+ : ユーザー操作起点で許可要求（拒否/未対応なら無効のまま） */
+        window.addEventListener('touchend', function once(){
+          window.removeEventListener('touchend', once);
+          DeviceOrientationEvent.requestPermission().then(function(s){ if (s === 'granted') start(); }).catch(function(){});
+        }, { once: true });
+      } else {
+        /* Android等 : 初回タップ後に開始（ヒーロー登場演出との競合回避） */
+        window.addEventListener('touchstart', start, { once: true, passive: true });
+      }
+    }
+
+    /* marquee reaction + hero cinematic fade — PC(lenis)のみ。スクロール時だけ稼働し静止で自動停止。
+       ※モバイルはスクロール連動の毎フレーム処理がガタつくため無効(マーキーはCSSで等速に動作) */
     const track = document.getElementById('marqueeTrack');
     const heroInner = hero ? hero.querySelector('.hero-inner') : null;
     const heroFoot = hero ? hero.querySelector('.hero-foot') : null;
-    let vel = 0, curSkew = 0, curDur = 28;
-    if (lenis){
-      lenis.on('scroll', function(e){ vel = e.velocity || 0; });
-      (function raf(){
+    if (lenis && (track || heroInner)){
+      let vel = 0, curDur = 26, fxRunning = false;
+      function fxLoop(){
         vel *= 0.92;
-        const sp = Math.min(5, Math.abs(vel)*0.10);
-        curDur += ((26/(1+sp))-curDur)*0.08;
-        if (track) track.style.animationDuration = curDur.toFixed(2)+'s';
+        const sp = Math.min(5, Math.abs(vel) * 0.10);
+        curDur += ((26 / (1 + sp)) - curDur) * 0.08;
+        if (track) track.style.animationDuration = curDur.toFixed(2) + 's';
         if (heroInner){
-          const sc = Math.min(1, window.scrollY/(window.innerHeight*0.85));
+          const sc = Math.min(1, window.scrollY / (window.innerHeight * 0.85));
           heroInner.style.opacity = (1 - sc).toFixed(3);
-          if (heroFoot) heroFoot.style.opacity = (1 - Math.min(1, window.scrollY/(window.innerHeight*0.4))).toFixed(3);
+          if (heroFoot) heroFoot.style.opacity = (1 - Math.min(1, window.scrollY / (window.innerHeight * 0.4))).toFixed(3);
         }
-        requestAnimationFrame(raf);
-      })();
+        /* 速度が十分減衰し、マーキー速度も落ち着いたらループ停止 */
+        if (Math.abs(vel) > 0.02 || Math.abs(curDur - 26) > 0.05){ requestAnimationFrame(fxLoop); }
+        else { fxRunning = false; }
+      }
+      function fxKick(){ if (!fxRunning){ fxRunning = true; requestAnimationFrame(fxLoop); } }
+      lenis.on('scroll', function(e){ vel = e.velocity || 0; fxKick(); });
+      fxKick();
     }
 
     /* scramble-in for Japanese sub-titles */
